@@ -17,10 +17,12 @@
 - Stop preparing MCP tool catalog and completion replies if the client cancels before they are sent. [#1065](https://github.com/morluto/rea/issues/1065).
 - Stop sizing an MCP tool catalog page if the client cancels during pagination. [#1065](https://github.com/morluto/rea/issues/1065).
 - Skip retrying a previous MCP HTTP session's cleanup when a client cancels its queued connection request. [#1065](https://github.com/morluto/rea/issues/1065).
+- Stop encoding a `list_unknowns` reply when the MCP request is cancelled. The recorded Unknowns remain available. [#1065](https://github.com/morluto/rea/issues/1065).
 - Stop building retained Evidence snapshots when a full bundle request or reconstruction verification is cancelled. [#1065](https://github.com/morluto/rea/issues/1065).
 
 - Retrieve a completed file inventory by Evidence ID when MCP `inspect_artifact` reports that its inspection session could not close. [#740](https://github.com/morluto/rea/issues/740).
 - Keep completed directory inventory recoverable when MCP `inspect_artifact` is cancelled during reader cleanup or reports a reader close failure. [#740](https://github.com/morluto/rea/issues/740).
+- Run browser and source-map verification when the shared browser provider factory or CLI adapter changes. [#740](https://github.com/morluto/rea/issues/740).
 - Stop `inspect_artifact` before path classification if the request is already cancelled, or before opening a file or scanning a directory if cancellation arrives during classification. [#1065](https://github.com/morluto/rea/issues/1065).
 
 - Keep CMSIS-SVD register expansion finite when a derived cluster refers to an ancestor, with ancestry storage proportional to nesting depth. [#23591](https://github.com/morluto/rea/pull/23591). Thanks @Unknown420-alt and @keithdawson.
@@ -56,6 +58,7 @@
 - Stop indexing or scanning retained JavaScript facts when the MCP request is cancelled. [#1065](https://github.com/morluto/rea/issues/1065).
 - Stop validating or scanning retained source-to-bundle views when the MCP request is cancelled. The comparison Evidence remains available. [#1065](https://github.com/morluto/rea/issues/1065).
 - Stop scanning retained artifact inventory matches for a ranked page when the MCP request is cancelled. [#1065](https://github.com/morluto/rea/issues/1065).
+- Stop validating a retained artifact comparison when an MCP summary or page request is cancelled. The comparison Evidence remains available. [#1065](https://github.com/morluto/rea/issues/1065).
 - Stop following retained Evidence links when the caller cancels a call path, changed-behavior analysis, static/runtime correlation, or reconstruction verification. [#1065](https://github.com/morluto/rea/issues/1065).
 - Give the Kuna provider your own function boundaries with `open_binary.function_bounds_path` or `--function-bounds`, and limit the inventory to them with `function_bounds_only`. Needs Kuna 1.1021 or later. [#15049](https://github.com/morluto/rea/issues/15049).
 - Analyze large JavaScript bundles with less CPU by not repeating two whole-program checks. Results are unchanged. [#7510](https://github.com/morluto/rea/issues/7510).
@@ -69,6 +72,8 @@
 - Stop a Chrome or Chromium that REA started on Linux even after the browser overwrites its environment. Cleanup used to report a missing run token and leave every browser process running. [#13153](https://github.com/morluto/rea/issues/13153).
 
 - Start Ghidra sessions faster on Linux and macOS by keeping the compiled bridge between sessions. Ghidra used to compile the same Java sources again every time a binary was opened. [#18959](https://github.com/morluto/rea/issues/18959).
+- Distinguish incomplete reads of admitted Go build-info bytes from declared ranges that extend past the file.
+
 - Show why cleanup could not be confirmed when a command finishes. An earlier command error, timeout or cancellation still takes precedence.
 
 - Run reconstruction readiness when its CLI launcher, Evidence reader, MCP transport, or cleanup helper changes. [#740](https://github.com/morluto/rea/issues/740).
@@ -97,6 +102,8 @@
 
 - Use `--tool-pack evidence` during setup to reopen saved Evidence bundles and page through results with fewer MCP tools. [#17345](https://github.com/morluto/rea/issues/17345)
 - Run the verifier jobs that use the shared complete-Evidence MCP or CLI helper when it changes. [#2190](https://github.com/morluto/rea/issues/2190).
+
+- Keep measured byte counts in Mach-O debug companion UUID failures when reporting a slice-relative error at its file offset.
 
 - Show the size of the tool list and its largest schemas in `rea mcp doctor` so you can compare tool packs. Thanks @rancy777.
 
@@ -349,6 +356,8 @@
 - Keep [SWF JPEG2, JPEG3 and JPEG4 image tags](docs/guides/artifacts/swf-artifacts.md#extract-embedded-images) as raw bytes when the movie version predates the tag. [#24727](https://github.com/morluto/rea/pull/24727). Thanks @XiaoBinGan.
 
 - Extract SWF JPEG images that carry stray end and start markers between their tables and frame header, together with their separate opacity data. The corrected JPEG shares the movie’s media allowance. [#24602](https://github.com/morluto/rea/pull/24602). Thanks @Plastic-time.
+
+- Report unsupported AVM1 source when a SWF file uses a push value or constant pool introduced by a later version. [#24751](https://github.com/morluto/rea/pull/24751). Thanks @XiaoBinGan.
 
 - Preserve the order of calls in ActionScript 2 array initializers. Show the calls in evaluation order and their results in array order. Read arrays of results that MTASC has already saved in function registers.
 
